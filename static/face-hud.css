@@ -1,0 +1,51 @@
+.fhud{position:absolute;pointer-events:none;overflow:hidden;--a:#5EF2FF;
+  font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;color:#E8FBFF}
+.fhud *{box-sizing:border-box}
+.fhud-status{position:absolute;left:12px;top:10px;display:flex;align-items:center;gap:8px;
+  padding:5px 10px;border-radius:6px;background:rgba(6,10,16,.55);border:1px solid color-mix(in srgb,var(--a) 25%,transparent);
+  font-size:10px;letter-spacing:.08em;color:rgba(232,251,255,.85);backdrop-filter:blur(6px)}
+.fhud-status b{font-weight:400;color:var(--a)}
+.fhud-dot{width:6px;height:6px;border-radius:50%;background:var(--a);box-shadow:0 0 6px var(--a);animation:fhud-blink 1.2s steps(1) infinite}
+.fhud-box{position:absolute;background:color-mix(in srgb,var(--a) 5%,transparent);
+  border:1px solid color-mix(in srgb,var(--a) 16%,transparent);filter:drop-shadow(0 0 4px var(--a))}
+.fhud-c{position:absolute;width:var(--bl);height:var(--bl);border:0 solid var(--a)}
+.fhud-c.tl{left:-2px;top:-2px;border-left-width:2px;border-top-width:2px}
+.fhud-c.tr{right:-2px;top:-2px;border-right-width:2px;border-top-width:2px}
+.fhud-c.bl{left:-2px;bottom:-2px;border-left-width:2px;border-bottom-width:2px}
+.fhud-c.br{right:-2px;bottom:-2px;border-right-width:2px;border-bottom-width:2px}
+.fhud-scan{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--a),transparent);
+  animation:fhud-scan 2.4s cubic-bezier(.5,0,.5,1) infinite}
+.fhud-eye{position:absolute;transform-origin:center;filter:drop-shadow(0 0 3px var(--a))}
+.fhud-eye-fill{position:absolute;inset:0;border-radius:999px;background:color-mix(in srgb,var(--a) 6%,transparent)}
+.fhud-eye-cap{position:absolute;top:0;height:100%;border:var(--ew) solid var(--a);animation:fhud-pulse 1.8s ease-in-out infinite}
+.fhud-eye-cap.l{left:0;border-right:none;border-radius:999px 0 0 999px}
+.fhud-eye-cap.r{right:0;border-left:none;border-radius:0 999px 999px 0}
+.fhud-eye-tick{position:absolute;left:50%;width:1px;margin-left:-.5px;background:var(--a);animation:fhud-pulse 1.8s ease-in-out infinite}
+.fhud-lead{position:absolute;overflow:visible}
+.fhud-panel{position:absolute;width:132px;padding:7px 9px 8px;border-radius:4px;background:rgba(6,10,16,.6);
+  border:1px solid color-mix(in srgb,var(--a) 30%,transparent);backdrop-filter:blur(6px);
+  display:flex;flex-direction:column;gap:5px;font-size:10px;letter-spacing:.06em}
+.fhud-row{display:flex;justify-content:space-between;align-items:baseline;color:rgba(232,251,255,.6)}
+.fhud-row .v{color:#E8FBFF}
+.fhud-score{font-size:13px;font-weight:600;color:var(--a)}
+.fhud-bars{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-left:6px}
+.fhud-bars i{height:4px;background:color-mix(in srgb,var(--a) 20%,transparent)}
+.fhud-bars i.on{background:var(--a)}
+@keyframes fhud-scan{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
+@keyframes fhud-pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes fhud-blink{0%,60%{opacity:1}61%,100%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.fhud *{animation:none!important}}
+.fhud-box,.fhud-eye{opacity:.7}
+.fhud-separator{opacity:.5}
+.fhud-face-label{color:rgba(232,251,255,.75)}
+.fhud-percentage{font-size:9px}
+.fhud-sharp{align-items:center}
+.fhud-palette{display:inline-flex;gap:5px}
+.fhud-palette button{width:24px;height:24px;min-height:0;padding:0;border:2px solid #333;border-radius:50%}
+.fhud-palette button[aria-pressed=true]{border-color:#eee}
+#details .fhud-selectable{pointer-events:auto;min-height:0;margin:0;padding:0;border-radius:0;cursor:pointer}
+#details .fhud-outline{position:absolute;border:1px solid color-mix(in srgb,var(--a) 60%,transparent);background:transparent}
+#details .fhud-outline:hover,#details .fhud-outline:focus-visible{border-color:var(--a);background:color-mix(in srgb,var(--a) 9%,transparent)}
+#details .fhud-box.fhud-selectable{border:1px solid color-mix(in srgb,var(--a) 16%,transparent);background:color-mix(in srgb,var(--a) 5%,transparent)}
+#details .review-hud-controls button[data-all-faces]{min-height:26px;padding:0 8px;font-size:12px}
+#details .review-hud-controls button[data-all-faces][aria-pressed=true]{background:#173238}

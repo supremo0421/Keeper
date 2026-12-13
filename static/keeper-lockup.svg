@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 140" width="520" height="140">
+<g transform="translate(10 10)"><g fill="none" stroke="#5EF2FF" stroke-width="6" stroke-linecap="square">
+<path d="M14 36 V14 H36"/><path d="M84 14 H106 V36"/><path d="M106 84 V106 H84"/><path d="M36 106 H14 V84"/></g>
+<g fill="none" stroke="#5EF2FF" stroke-width="5" stroke-linecap="round">
+<path d="M44 50 A10 10 0 0 0 44 70"/><path d="M76 50 A10 10 0 0 1 76 70"/></g>
+<g stroke="#5EF2FF" stroke-width="3" stroke-linecap="round" opacity="0.7"><path d="M60 43 V48"/><path d="M60 72 V77"/></g></g>
+<text x="152" y="98" font-family="'Space Grotesk', 'Inter', sans-serif" font-weight="600" font-size="88" letter-spacing="-2.6" fill="#E8FBFF">keeper</text>
+</svg>

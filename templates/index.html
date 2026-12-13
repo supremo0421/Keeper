@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="local-token" content="{{ token }}">
+  <meta name="app-id" content="photoselect">
+  <title>keeper · 사진 선별</title>
+  <link rel="icon" href="{{ url_for('static', filename='keeper.ico') }}" sizes="any">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='keeper-review-marker-1') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='face-hud.css', v='keeper-multi-face-1') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='keeper-review.css', v='compare-1') }}">
+  <script src="{{ url_for('static', filename='face-hud.js', v='keeper-maintenance-2') }}" defer></script>
+  <script src="{{ url_for('static', filename='gallery.js', v='keeper-raw-metric-1') }}" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="{{ url_for('static', filename='keeper-lockup.svg') }}" alt="keeper" width="148" height="40"></div>
+    <span class="local"><i></i> 로컬 작업실</span>
+    <button id="shutdown" type="button" title="창만 닫으면 작업은 계속됩니다. 완전히 종료하려면 이 버튼을 사용하세요.">Keeper 종료</button>
+    <button id="scan-toggle" class="primary">폴더 분석</button>
+  </header>
+  <div class="layout">
+    <aside>
+      <section>
+        <h2>라이브러리</h2>
+        <select id="libraries" aria-label="라이브러리 폴더"><option value="">분석한 폴더 없음</option></select>
+        <nav id="filters" aria-label="사진 필터">
+          <button data-filter="all" aria-pressed="true"><span>▦</span> 전체 사진 <b></b></button>
+          <button data-filter="recommended" aria-pressed="false"><span>◇</span> 추천 후보 <b></b></button>
+          <button data-filter="ready" aria-pressed="false"><span>✓</span> 바로 사용 후보 <b></b></button>
+          <button data-filter="retouch" aria-pressed="false"><span>◐</span> 가벼운 보정 후보 <b></b></button>
+          <button data-filter="unusable" aria-pressed="false"><span>!</span> 사용불가 후보 <b></b></button>
+          <button data-filter="similar" aria-pressed="false"><span>▣</span> 유사 사진 <b></b></button>
+          <button data-filter="pending" aria-pressed="false"><span>○</span> 미분류 <b></b></button>
+          <button data-filter="selected" aria-pressed="false"><span>✓</span> 선정 <b></b></button>
+          <button data-filter="hold" aria-pressed="false"><span>◷</span> 보류 <b></b></button>
+          <button data-filter="excluded" aria-pressed="false"><span>×</span> 제외 <b></b></button>
+          <button data-filter="errors" aria-pressed="false"><span>!</span> 분석 오류 <b></b></button>
+        </nav>
+      </section>
+      <section class="tools">
+        <h2>개인 취향</h2>
+        <p id="taste">선호·비선호 평가를 모아 재학습하세요.</p>
+        <button id="train">취향 재학습</button>
+      </section>
+      <label for="export-directory">내보내기 폴더</label>
+      <input id="export-directory" placeholder="기본 저장 폴더" aria-label="내보내기 폴더 경로">
+      <button id="export-browse" type="button">저장 위치 선택</button>
+      <button id="open-export" type="button" hidden>저장 폴더 열기</button>
+      <button id="export" class="export">↓ &nbsp; 선정 사진 내보내기</button>
+    </aside>
+    <main>
+      <div id="review-position" class="review-position" hidden>
+        <span>마지막으로 본 사진 <strong id="review-name"></strong></span>
+        <button id="review-resume" type="button">이어서 보기</button>
+      </div>
+      <form id="scan" class="scan" hidden>
+        <label for="folder">분석할 사진 폴더</label>
+        <div><input id="folder" name="folder" placeholder="D:\사진\테스트" required autocomplete="off" list="recent-folders"><button type="button" id="folder-browse">찾아보기</button><button class="primary">분석 시작</button></div>
+        <datalist id="recent-folders"></datalist>
+        <label class="check"><input id="ai" type="checkbox"> SigLIP V2.5 미적 평가 <span id="ai-state"></span></label>
+      </form>
+      <div id="progress-box" hidden>
+        <button id="cancel-job" type="button" hidden>작업 중단</button>
+        <div id="progress-text" role="status"></div><progress id="progress" max="100"></progress>
+      </div>
+      <div class="heading">
+        <div><div id="collection" class="collection">라이브러리</div><h1 id="title">전체 사진</h1><p id="subtitle">폴더를 지정해 사진 분석을 시작하세요.</p></div>
+        <button id="compare" disabled>선택 비교 <span id="compare-count">0</span></button>
+      </div>
+      <div class="toolbar">
+        <label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="파일명 검색" aria-label="파일명 검색"></label>
+        <select id="sort" aria-label="정렬"><option value="rating">종합 점수순</option><option value="base">기본 점수순</option><option value="preference">취향 점수순</option><option value="name">파일명순</option></select>
+      </div>
+      <div id="all-review-options" class="all-review-options">
+        <label><input id="group-similar" type="checkbox" checked> 유사 사진 묶기</label>
+        <label><input id="hide-reviewed" type="checkbox" checked> 본 사진 숨기기</label>
+      </div>
+      <div id="gallery" class="gallery" aria-label="사진 목록"></div>
+      <div id="empty" class="empty" hidden>
+        <span aria-hidden="true">▧</span>
+        <h2 id="empty-title"></h2><p id="empty-description"></p>
+        <button id="empty-scan" class="primary">사진 폴더 지정</button>
+      </div>
+      <footer class="pagination" id="pagination" hidden>
+        <button id="prev" type="button">이전</button>
+        <span id="page" aria-live="polite"></span>
+        <button id="next" type="button">다음</button>
+        <button id="last" type="button">맨 끝</button>
+        <form id="page-form">
+          <input id="page-number" type="number" inputmode="numeric" min="1" step="1"
+                 required aria-label="이동할 페이지 번호" placeholder="페이지">
+          <button type="submit">이동</button>
+        </form>
+      </footer>
+    </main>
+  </div>
+  <dialog id="details" aria-labelledby="dialog-title">
+    <header class="review-header">
+      <button id="review-back" type="button">← 목록으로</button>
+      <div class="review-heading"><div class="collection" id="review-eyebrow">사진 검토</div><h2 id="dialog-title">사진 정보</h2></div>
+      <nav class="review-navigation" aria-label="사진 이동">
+        <span id="review-index"></span>
+        <button id="review-prev" type="button" aria-label="이전 컷">‹</button>
+        <button id="review-next" type="button" aria-label="다음 컷">›</button>
+        <button id="review-close" type="button" aria-label="닫기">✕</button>
+      </nav>
+    </header>
+    <div id="detail-content"></div>
+    <footer><button id="group-prev" hidden>이전 사진</button><button id="group-next" hidden>다음 사진</button></footer>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

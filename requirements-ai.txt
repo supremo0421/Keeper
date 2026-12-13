@@ -1,0 +1,7 @@
+-r requirements.txt
+mediapipe==0.10.35
+aesthetic-predictor-v2-5==2024.12.18.1
+transformers==4.57.6
+accelerate>=1,<2
+torch>=2.6
+torchvision>=0.21
